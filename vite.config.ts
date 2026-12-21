@@ -50,6 +50,10 @@ export default defineConfig({
     preact(),
     tailwindcss(),
     cssInjectedByJsPlugin({
+      preRenderCSSCode: (cssCode) =>
+        cssCode.replace(/(-?(?:\d+(?:\.\d*)?|\.\d+))rem\b/g, (_, value: string) =>
+          `${Number((Number.parseFloat(value) * 16).toFixed(4))}px`,
+        ),
       injectCode(cssCode, { styleId, useStrictCSP, attributes }) {
         let attributesInjection = '';
 
